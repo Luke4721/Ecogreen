@@ -160,6 +160,22 @@
       .media-date { font-family: var(--font-heading); font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--eg-green-primary); }
       .media-card h3 { font-family: var(--font-heading); font-size: 19px; line-height: 1.4; font-weight: 700; color: var(--eg-ink-heading); }
       .media-card .media-link { color: var(--eg-green-dark); margin-top: auto; padding-top: 6px; }
+      .gal-head { text-align: center; margin: 64px 0 26px; }
+      .gal-head h3 { font-family: var(--font-heading); font-size: clamp(22px, 2.6vw, 30px); font-weight: 700; color: var(--eg-ink-heading); margin: 12px 0 8px; }
+      .gal-head p { font-size: 15px; color: var(--eg-ink-body); }
+      .gal-head .media-chip { color: var(--eg-green-dark); background: rgba(46,125,50,.08); border-color: rgba(46,125,50,.25); }
+      .gal-head .media-chip i { background: var(--eg-green-primary); }
+      .gal-grid { display: grid; grid-template-columns: repeat(4, 1fr); grid-auto-rows: clamp(150px, 17vw, 240px); gap: 16px; }
+      .gal-item { position: relative; overflow: hidden; border-radius: 18px; border: 0; padding: 0; cursor: zoom-in; background: #0F2A1A; box-shadow: var(--shadow-sm); }
+      .gal-item.big { grid-column: 1 / 3; grid-row: 1 / 3; }
+      .gal-item img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; display: block; transition: transform .8s cubic-bezier(.16,1,.3,1); }
+      .gal-item:hover img { transform: scale(1.05); }
+      .gal-item::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(15,42,26,0) 60%, rgba(15,42,26,.35)); opacity: 0; transition: opacity .3s; }
+      .gal-item:hover::after { opacity: 1; }
+      .gal-box { position: fixed; inset: 0; z-index: 9999; background: rgba(8,20,13,.92); display: none; align-items: center; justify-content: center; padding: 24px; cursor: zoom-out; }
+      .gal-box.open { display: flex; }
+      .gal-box img { max-width: 100%; max-height: 100%; border-radius: 12px; box-shadow: 0 30px 80px rgba(0,0,0,.5); }
+      @media (max-width: 900px) { .gal-grid { grid-template-columns: repeat(2, 1fr); } .gal-item.big { grid-column: 1 / 3; grid-row: auto; aspect-ratio: 4 / 3; } }
       @media (max-width: 900px) {
         .media-feature { grid-template-columns: 1fr; }
         .media-feature-img { min-height: 300px; }
@@ -213,6 +229,31 @@
               </div>
             </a>
           </div>
+
+          <div class="gal-head">
+            <span class="media-chip"><i></i>Moments &middot; Sri City</span>
+            <h3>Signing Ceremony at Sri City</h3>
+            <p>EcoForge Recycling Pvt. Ltd. with Sri City &mdash; An Integrated Business City.</p>
+          </div>
+          <div class="gal-grid">
+            <button type="button" class="gal-item big" data-full="/assets/press/sri-city-handshake.jpg" aria-label="Open photo: Handshake at the Sri City signing ceremony"><img src="/assets/press/sri-city-handshake.jpg" alt="Handshake at the Sri City signing ceremony" loading="lazy"></button>
+            <button type="button" class="gal-item" data-full="/assets/press/sri-city-team.jpg" aria-label="Open photo: Sri City and EcoForge Recycling teams with the signed folders"><img src="/assets/press/sri-city-team.jpg" alt="Sri City and EcoForge Recycling teams with the signed folders" loading="lazy"></button>
+            <button type="button" class="gal-item" data-full="/assets/press/sri-city-signing.jpg" aria-label="Open photo: Signing the documents at Sri City"><img src="/assets/press/sri-city-signing.jpg" alt="Signing the documents at Sri City" loading="lazy"></button>
+            <button type="button" class="gal-item" data-full="/assets/press/sri-city-folders-1.jpg" aria-label="Open photo: Representatives holding the Sri City and EcoForge Recycling folders"><img src="/assets/press/sri-city-folders-1.jpg" alt="Representatives holding the Sri City and EcoForge Recycling folders" loading="lazy"></button>
+            <button type="button" class="gal-item" data-full="/assets/press/sri-city-folders-2.jpg" aria-label="Open photo: Exchange of folders at Sri City"><img src="/assets/press/sri-city-folders-2.jpg" alt="Exchange of folders at Sri City" loading="lazy"></button>
+          </div>
+          <div class="gal-box" id="galBox" role="dialog" aria-label="Photo viewer"><img alt=""></div>
+          <script>
+            (function () {
+              var box = document.getElementById('galBox'), img = box.querySelector('img');
+              document.querySelectorAll('.gal-item').forEach(function (b) {
+                b.addEventListener('click', function () { img.src = b.dataset.full; box.classList.add('open'); });
+              });
+              function close() { box.classList.remove('open'); }
+              box.addEventListener('click', close);
+              document.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
+            })();
+          </script>
         </div>
       </div>
     </section>
