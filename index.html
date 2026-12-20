@@ -226,28 +226,25 @@
       overflow: hidden;
       display: flex;
       flex-direction: column;
-      justify-content: center;
+      justify-content: flex-end; /* headline sits below the film's own titles and faces */
+      padding-bottom: clamp(20px, 3.5vh, 40px);
       color: #ffffff;
       scroll-margin-top: 80px;
+      box-sizing: border-box;
     }
 
     .hero-kknag-video {
       position: absolute;
-      top: 50%;
-      left: 50%;
-      min-width: 100%;
-      min-height: 100%;
-      width: auto;
-      height: auto;
-      transform: translate(-50%, -50%);
+      inset: 0;
+      width: 100%;
+      height: 100%;
       object-fit: cover;
-      opacity: 0.88;
     }
 
     .hero-kknag-scrim {
       position: absolute;
       inset: 0;
-      background: linear-gradient(180deg, rgba(0, 0, 0, 0.3) 0%, rgba(0, 0, 0, 0.4) 50%, rgba(0, 0, 0, 0.55) 100%);
+      background: linear-gradient(180deg, rgba(0, 0, 0, 0.1) 0%, rgba(0, 0, 0, 0.15) 50%, rgba(0, 0, 0, 0.85) 74%, rgba(0, 0, 0, 0.95) 100%);
     }
 
     .hero-kknag-center {
@@ -260,13 +257,13 @@
 
     .hero-hashtag-main {
       font-family: var(--font-heading);
-      font-size: clamp(38px, 5.2vh, 54px);
+      font-size: clamp(30px, 4.6vh, 48px);
       font-weight: 800;
       font-style: italic;
       color: #ffffff;
       letter-spacing: -0.01em;
       text-shadow: 0 6px 30px rgba(0, 0, 0, 0.7);
-      margin-bottom: clamp(20px, 3.5vh, 44px);
+      margin-bottom: clamp(12px, 2vh, 24px);
     }
 
     .hero-stats-row {
@@ -282,7 +279,7 @@
 
     .hero-stat-num {
       font-family: var(--font-heading);
-      font-size: clamp(38px, 5.2vh, 56px);
+      font-size: clamp(22px, 3.2vh, 34px);
       font-weight: 800;
       color: #ffffff;
       line-height: 1;
@@ -292,7 +289,7 @@
     .hero-stat-num span {
       color: var(--eg-green-mint);
       font-weight: 700;
-      font-size: clamp(30px, 4.2vh, 44px);
+      font-size: 1em;
       margin-left: 2px;
     }
 
@@ -1306,6 +1303,37 @@
     }
 
     /* ============================================================
+       ZONE 9B: OFFICE FILM (CLICK TO PLAY, WITH SOUND)
+       Video: /assets/vid/office-film.mp4
+       ============================================================ */
+    .office-film-sec {
+      min-height: calc(100vh - 80px);
+      padding: clamp(24px, 4vh, 48px) 0;
+      background: #06140c;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      scroll-margin-top: 80px;
+      box-sizing: border-box;
+    }
+    .office-film-sec .kknag-eyebrow { color: #4CAF50; }
+    .office-film-sec .kknag-heading {
+      color: #ffffff;
+      margin-bottom: clamp(16px, 2.6vh, 32px);
+    }
+    .office-film-video {
+      display: block;
+      width: min(100%, calc((100vh - 270px) * 16 / 9));
+      min-width: min(100%, 480px);
+      aspect-ratio: 16 / 9;
+      margin: 0 auto;
+      background: #000000;
+      border-radius: 6px;
+      box-shadow: 0 18px 45px rgba(0, 0, 0, 0.35);
+    }
+
+    /* ============================================================
        ZONE 10: TESTIMONIALS & AFFILIATIONS (FULL SCREEN COVER 100VH)
        Images: /assets/img/ref/affil-1.png to affil-6.png
        ============================================================ */
@@ -2144,14 +2172,15 @@
         transform: none !important;
         transition: none !important;
       }
-      .hero-hashtag-main { font-size: 46px; margin-bottom: 40px; }
-      .hero-stat-num { font-size: 46px; }
+      .hero-hashtag-main { font-size: 40px; margin-bottom: 24px; }
+      .hero-stat-num { font-size: 28px; }
       .hero-kknag-banner,
       .overview-sec,
       .clients-accred-unified-sec,
       .business-cards-sec,
       .industries-dark-sec,
       .services-dark-sec,
+      .office-film-sec,
       .testimonials-split-sec,
       .sustainability-kknag-sec,
       .custody-process-sec,
@@ -2161,10 +2190,16 @@
         max-height: none;
         padding: 60px 0;
       }
+      /* Whole film on top, headline and stats below it */
+      .hero-kknag-banner { padding: 0 0 36px; }
+      .hero-kknag-video { position: relative; height: auto; aspect-ratio: 16 / 9; margin-bottom: 28px; }
+      .hero-kknag-scrim { display: none; }
+      .hero-control-btn { top: calc(56.25vw - 52px); bottom: auto; right: 12px; }
       .overview-floating-card { width: 100%; max-height: none; }
       .business-cards-grid { grid-template-columns: 1fr; }
       .business-photo-card { height: 420px; }
       .services-white-cards-row { grid-template-columns: 1fr; }
+      .office-film-video { width: 100%; }
       .industries-pills-grid { grid-template-columns: repeat(2, 1fr); }
       .testi-split-grid { grid-template-columns: 1fr; }
       .sustain-kknag-grid { grid-template-columns: 1fr; }
@@ -2178,7 +2213,7 @@
     }
 
     @media (max-width: 640px) {
-      .hero-hashtag-main { font-size: 32px; margin-bottom: 24px; }
+      .hero-hashtag-main { font-size: 28px; margin-bottom: 20px; }
       .hero-stats-row { flex-direction: column; gap: 16px; }
       .hero-stat-pipe { display: none; }
       .clients-logo-grid { grid-template-columns: repeat(2, 1fr); gap: 8px; }
@@ -2240,8 +2275,9 @@
        ZONE 3: HERO VIDEO BANNER (840PX WITH 3 STATS)
        ============================================================ -->
   <section class="hero-kknag-banner">
-    <video class="hero-kknag-video" autoplay muted loop playsinline poster="/assets/img/ref/hero-poster.jpg">
-      <source src="/assets/vid/hero-part1.mp4" type="video/mp4">
+    <video class="hero-kknag-video" autoplay muted loop playsinline poster="/assets/img/ref/hero-film-poster.jpg">
+      <source src="/assets/vid/hero-film-mobile.mp4" type="video/mp4" media="(max-width: 768px)">
+      <source src="/assets/vid/hero-film.mp4" type="video/mp4">
     </video>
     <div class="hero-kknag-scrim"></div>
 
@@ -2678,6 +2714,19 @@
           </p>
         </div>
       </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       ZONE 9B: OFFICE FILM
+       ============================================================ -->
+  <section class="office-film-sec">
+    <div class="container">
+      <span class="kknag-eyebrow sec-reveal-fade">OUR TEAM</span>
+      <h2 class="kknag-heading sec-reveal-fade sec-delay-1">Meet the People Behind EcoGreen</h2>
+      <video class="office-film-video" controls playsinline preload="none" poster="/assets/img/ref/office-film-poster.jpg" aria-label="EcoGreen office film">
+        <source src="/assets/vid/office-film.mp4" type="video/mp4">
+      </video>
     </div>
   </section>
 
@@ -3124,6 +3173,7 @@
         document.querySelector('.business-cards-sec'),
         document.querySelector('.industries-dark-sec'),
         document.querySelector('.services-dark-sec'),
+        document.querySelector('.office-film-sec'),
         document.querySelector('.testimonials-split-sec'),
         document.querySelector('.sustainability-kknag-sec'),
         document.querySelector('.custody-process-sec'),
@@ -3137,6 +3187,7 @@
         'Business Lines',
         'Industries We Serve',
         'Services',
+        'Our Team',
         'Testimonials',
         'Sustainability',
         'Custody Lifecycle',
@@ -3144,7 +3195,7 @@
       ];
 
       // Indices of sections with dark backgrounds for dot contrast
-      const darkSections = [0, 1, 4, 5, 7, 9];
+      const darkSections = [0, 1, 4, 5, 6, 8, 10];
 
       // Build Floating Side Dot Navigation
       const dotsNav = document.createElement('nav');
